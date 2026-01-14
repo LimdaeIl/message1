@@ -37,11 +37,18 @@ spring:
       write-dates-as-timestamps: false
 
   mvc:
+    async:
+      request-timeout: -1
     problemdetails:
       enabled: true
 
   lifecycle:
     timeout-per-shutdown-phase: 20s
+
+  data:
+    redis:
+      host: localhost
+      port: 16379
 
 management:
   endpoints:
@@ -73,3 +80,11 @@ logging:
     org.hibernate.SQL: DEBUG
     org.hibernate.orm.jdbc.bind: TRACE
     org.springframework.web: INFO
+
+app:
+  jwt:
+    issuer: ${spring.application.name}
+    at-ttl-seconds: 1800      # 30분
+    rt-ttl-seconds: 1209600   # 14일
+    secret: abcdefghijklmnopqrstuvwxyz1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ
+    clock-skew-seconds: 30

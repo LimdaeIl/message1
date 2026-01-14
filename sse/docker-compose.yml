@@ -51,7 +51,19 @@ services:
     depends_on:
       - prometheus
 
+  redis:
+    image: redis:7.4-alpine
+    container_name: local-redis
+    restart: unless-stopped
+    ports:
+      - "16379:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+
+
 volumes:
   mysql_data:
+  redis_data:
   prometheus_data:
   grafana_data:
