@@ -76,7 +76,10 @@ class SignupServiceTest {
         given(userRepository.existsByEmail(req.email())).willReturn(false);
         given(passwordEncoder.encode(req.password())).willReturn("ENCODED_PASSWORD");
 
-        User saved = TestUserFactory.savedUserWithId(1L, req.name(), req.email(),
+        User saved = TestUserFactory.savedUserWithId(
+                1L,
+                req.name(),
+                req.email(),
                 "ENCODED_PASSWORD");
         given(userRepository.save(any(User.class))).willReturn(saved);
 
@@ -109,8 +112,12 @@ class SignupServiceTest {
         given(userRepository.existsByEmail(request.email())).willReturn(false);
         given(passwordEncoder.encode(request.password())).willReturn("ENCODED_PASSWORD");
 
-        User saved = TestUserFactory.savedUserWithId(1L, request.name(), request.email(),
-                "ENCODED_PASSWORD");
+        User saved = TestUserFactory.savedUserWithId(
+                1L,
+                request.name(),
+                request.email(),
+                "ENCODED_PASSWORD"
+        );
         given(userRepository.save(any(User.class))).willReturn(saved);
 
         // when
